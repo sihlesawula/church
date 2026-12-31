@@ -397,6 +397,158 @@ h4{
 
 
 
+/* Cross Over Night Vigil */
+.crossover-section {
+    background: #101014;
+    color: #fff;
+    padding: 90px 8% 35px;
+    overflow: hidden;
+}
+
+.crossover-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.crossover-content {
+    padding: 20px 0;
+}
+
+.crossover-label {
+    color: #d4ae69;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.crossover-content h2 {
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.05;
+    margin: 25px 0;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.crossover-content h2 span {
+    display: block;
+    color: #d4ae69;
+    font-size: 0.85em;
+    margin-top: 10px;
+}
+
+.crossover-description {
+    color: #c5c5c5;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 500px;
+}
+
+.crossover-theme {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 30px 0;
+    padding-left: 18px;
+    border-left: 3px solid #d4ae69;
+}
+
+.crossover-theme span {
+    color: #e0bd7b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.crossover-btn {
+    display: inline-block;
+    background: #d4ae69;
+    color: #101014;
+    padding: 15px 28px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+.crossover-btn:hover {
+    background: #fff;
+    transform: translateY(-3px);
+}
+
+.crossover-image {
+    height: 520px;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+}
+
+.crossover-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.crossover-footer {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid rgba(212, 174, 105, 0.3);
+    text-align: center;
+}
+
+.crossover-footer p {
+    color: #d4ae69;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .crossover-section {
+        padding: 65px 6% 30px;
+    }
+
+    .crossover-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .crossover-content h2 {
+        font-size: 48px;
+    }
+
+    .crossover-image {
+        height: 400px;
+    }
+
+    .crossover-footer {
+        margin-top: 40px;
+    }
+
+    .crossover-footer p {
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 480px) {
+    .crossover-image {
+        height: 320px;
+    }
+
+    .crossover-content h2 {
+        font-size: 40px;
+    }
+}
+
+
+
 
 
   
