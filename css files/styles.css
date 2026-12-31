@@ -953,282 +953,292 @@ h4{
 
 
 
-/* ==========================
-   GALLERY
-=========================== */
+/* =====================================
+   CHURCH FAMILY GALLERY
+===================================== */
 
-
-.gallery{
-
-    padding:80px 8%;
-
-    background:#ffffff;
-
+.church-gallery {
+    padding: 100px 8%;
+    background: #f8f7f4;
+    overflow: hidden;
 }
 
+/* Gallery Header */
 
-
-.gallery-title{
-
-    text-align:center;
-
-    margin-bottom:50px;
-
+.church-gallery-header {
+    max-width: 1200px;
+    margin: 0 auto 55px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
 }
 
-
-
-.gallery-title h3{
-
-    font-size:2.2rem;
-
-    color:#222;
-
-    margin-bottom:10px;
-
+.gallery-heading-text {
+    max-width: 650px;
 }
 
-
-
-.gallery-title p{
-
-    max-width:650px;
-
-    margin:auto;
-
-    color:#666;
-
-    line-height:1.8;
-
+.gallery-eyebrow {
+    display: inline-block;
+    color: #b18b50;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
 }
 
+.gallery-heading-text h2 {
+    font-size: clamp(32px, 4vw, 49px);
+    color: #202020;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    font-weight: 750;
+}
 
+.gallery-heading-text h2 span {
+    color: #b18b50;
+}
+
+.gallery-heading-text p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 600px;
+}
+
+.gallery-decoration {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: right;
+    padding-bottom: 10px;
+}
+
+.gallery-decoration span {
+    color: #b18b50;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
 
 
 /* Gallery Grid */
 
+.church-gallery-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 230px;
+    gap: 16px;
+}
 
-.gallery-wrapper{
+.church-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #ddd;
+    isolation: isolate;
+}
 
-    display:grid;
+.gallery-featured {
+    grid-column: span 2;
+    grid-row: span 2;
+}
 
-    grid-template-columns:repeat(3,1fr);
+.gallery-tall {
+    grid-row: span 2;
+}
 
-    gap:20px;
+.church-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(.2,.7,.3,1);
+}
 
+/* Image Overlay */
+
+.church-gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.78) 0%,
+        rgba(0, 0, 0, 0.1) 55%,
+        transparent 100%
+    );
+    opacity: 0.85;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-overlay {
+    position: absolute;
+    z-index: 2;
+    bottom: 22px;
+    left: 22px;
+    right: 15px;
+    color: #fff;
+    transform: translateY(5px);
+    transition: transform 0.4s ease;
+}
+
+.gallery-overlay span {
+    display: block;
+    color: #e0bd7b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.gallery-overlay h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.gallery-featured .gallery-overlay h3 {
+    font-size: 25px;
+}
+
+/* Hover Effects */
+
+.church-gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+.church-gallery-item:hover::after {
+    opacity: 1;
+}
+
+.church-gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
 }
 
 
+/* Gallery Footer */
 
+.church-gallery-footer {
+    max-width: 1200px;
+    margin: 55px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
 
-.gallery-item{
+.church-gallery-footer p {
+    color: #b18b50;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-align: center;
+}
 
-    position:relative;
-
-    overflow:hidden;
-
-    border-radius:18px;
-
-    cursor:pointer;
-
-    height:300px;
-
-    box-shadow:
-    0 10px 30px rgba(0,0,0,.08);
-
-    transition:.35s ease;
-
+.footer-line {
+    width: 55px;
+    height: 1px;
+    background: #d8c5a5;
 }
 
 
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
-.gallery-item img{
+@media (max-width: 900px) {
 
-    width:100%;
-
-    height:100%;
-
-    object-fit:cover;
-
-    display:block;
-
-    transition:.45s ease;
-
-}
-
-
-
-
-/* Overlay */
-
-.gallery-item::after{
-
-    content:"View Moment";
-
-    position:absolute;
-
-    inset:0;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    background:rgba(0,0,0,.45);
-
-    color:white;
-
-    font-weight:600;
-
-    letter-spacing:1px;
-
-    opacity:0;
-
-    transition:.35s ease;
-
-}
-
-
-
-.gallery-item:hover{
-
-    transform:translateY(-8px);
-
-    box-shadow:
-    0 20px 45px rgba(0,0,0,.18);
-
-}
-
-
-
-.gallery-item:hover img{
-
-    transform:scale(1.08);
-
-}
-
-
-
-.gallery-item:hover::after{
-
-    opacity:1;
-
-}
-
-
-
-/* Make first image bigger */
-
-.gallery-item:nth-child(1){
-
-    grid-row:span 2;
-
-    height:620px;
-
-}
-
-
-
-.gallery-item:nth-child(5){
-
-    grid-column:span 2;
-
-}
-
-
-
-/* ==========================
-   TABLET
-=========================== */
-
-
-@media(max-width:900px){
-
-
-    .gallery-wrapper{
-
-        grid-template-columns:repeat(2,1fr);
-
+    .church-gallery {
+        padding: 75px 5%;
     }
 
-
-    .gallery-item,
-    .gallery-item:nth-child(1),
-    .gallery-item:nth-child(5){
-
-        height:300px;
-
-        grid-column:auto;
-
-        grid-row:auto;
-
+    .church-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 220px;
     }
 
+    .gallery-featured {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .gallery-tall {
+        grid-row: span 1;
+    }
+
+    .church-gallery-header {
+        align-items: flex-start;
+    }
 
 }
 
+@media (max-width: 550px) {
 
-
-/* ==========================
-   MOBILE
-=========================== */
-
-
-@media(max-width:600px){
-
-
-    .testimonials,
-    .gallery{
-
-        padding:60px 20px;
-
+    .church-gallery {
+        padding: 65px 5%;
     }
 
-
-
-    .testimonials-heading{
-
-        font-size:2rem;
-
+    .church-gallery-header {
+        margin-bottom: 35px;
     }
 
-
-
-    .testimonial{
-
-        width:100%;
-
+    .gallery-decoration {
+        display: none;
     }
 
-
-
-    .gallery-title h3{
-
-        font-size:1.8rem;
-
+    .church-gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 170px;
+        gap: 10px;
     }
 
-
-
-    .gallery-wrapper{
-
-        grid-template-columns:1fr;
-
+    .gallery-featured {
+        grid-column: span 2;
+        grid-row: span 2;
     }
 
-
-
-    .gallery-item,
-    .gallery-item:nth-child(1),
-    .gallery-item:nth-child(5){
-
-        height:260px;
-
+    .gallery-tall {
+        grid-row: span 1;
     }
 
+    .gallery-overlay {
+        bottom: 12px;
+        left: 12px;
+        right: 8px;
+    }
+
+    .gallery-overlay span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .gallery-overlay h3 {
+        font-size: 13px;
+    }
+
+    .gallery-featured .gallery-overlay h3 {
+        font-size: 21px;
+    }
+
+    .church-gallery-footer {
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .church-gallery-footer p {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .footer-line {
+        width: 25px;
+    }
 
 }
+
 
 
   
