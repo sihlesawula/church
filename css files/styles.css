@@ -559,115 +559,143 @@ h4{
 
 
 
-.gallery{
-    padding:80px 8%;
-    background:#fafafa;
+/* Testimonies Section */
+.testimonies-section {
+    padding: 90px 8%;
+    background: #f9f8f5;
 }
 
-.gallery-heading{
-    text-align:center;
-    margin-bottom:50px;
+.testimonies-heading {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
 }
 
-.gallery-heading h2{
-    font-size:2.5rem;
-    margin-bottom:10px;
-    color:#222;
+.section-label {
+    color: #b08d57;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
 }
 
-.gallery-heading p{
-    color:#777;
-    font-size:1rem;
+.testimonies-heading h2 {
+    color: #222;
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 15px 0;
 }
 
-.gallery-wrapper{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:20px;
+.testimonies-heading p {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.8;
 }
 
-.gallery-wrapper img{
-    width:100%;
-    height:320px;
-    object-fit:cover;
-    border-radius:18px;
-    cursor:pointer;
-
-    opacity:0;
-    transform:translateY(40px);
-
-    animation:fadeUp .8s forwards;
-
-    transition:
-    transform .4s ease,
-    box-shadow .4s ease,
-    filter .4s ease;
+/* Testimony Cards */
+.testimonies-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
 }
 
-/* stagger animation */
-
-.gallery-wrapper img:nth-child(1){animation-delay:.1s;}
-.gallery-wrapper img:nth-child(2){animation-delay:.2s;}
-.gallery-wrapper img:nth-child(3){animation-delay:.3s;}
-.gallery-wrapper img:nth-child(4){animation-delay:.4s;}
-.gallery-wrapper img:nth-child(5){animation-delay:.5s;}
-.gallery-wrapper img:nth-child(6){animation-delay:.6s;}
-.gallery-wrapper img:nth-child(7){animation-delay:.7s;}
-.gallery-wrapper img:nth-child(8){animation-delay:.8s;}
-.gallery-wrapper img:nth-child(9){animation-delay:.9s;}
-
-.gallery-wrapper img:hover{
-    transform:scale(1.05);
-    filter:brightness(.9);
-    box-shadow:0 20px 40px rgba(0,0,0,.25);
+.testimony-card {
+    position: relative;
+    height: 360px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #222;
 }
 
-@keyframes fadeUp{
+.testimony-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
 
-    from{
-        opacity:0;
-        transform:translateY(40px);
+.testimony-card:hover img {
+    transform: scale(1.06);
+}
+
+.testimony-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85),
+        transparent 70%
+    );
+}
+
+.testimony-caption {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    color: white;
+}
+
+.testimony-caption span {
+    color: #e0bd7b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.testimony-caption h3 {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.testimony-caption p {
+    color: #eee;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Scripture Footer */
+.testimonies-footer {
+    text-align: center;
+    margin: 55px auto 0;
+}
+
+.testimonies-footer p {
+    color: #333;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.testimonies-footer span {
+    display: block;
+    margin-top: 10px;
+    color: #b08d57;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .testimonies-section {
+        padding: 65px 5%;
     }
 
-    to{
-        opacity:1;
-        transform:translateY(0);
+    .testimonies-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
+    .testimony-card {
+        height: 300px;
+    }
+
+    .testimony-caption h3 {
+        font-size: 21px;
+    }
 }
-
-@media(max-width:768px){
-
-    .gallery{
-        padding:60px 20px;
-    }
-
-    .gallery-heading h2{
-        font-size:2rem;
-    }
-
-    .gallery-wrapper{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .gallery-wrapper img{
-        height:220px;
-    }
-
-}
-
-@media(max-width:500px){
-
-    .gallery-wrapper{
-        grid-template-columns:1fr;
-    }
-
-    .gallery-wrapper img{
-        height:260px;
-    }
-
-}
-
 
 
 
